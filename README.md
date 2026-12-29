@@ -4,6 +4,8 @@
 
 Built with Flutter for **Android** and the **web**. Local-first: notes work with no account, no server and no API key. AI summaries are optional.
 
+[Live web build](https://voino.vercel.app/) - no install needed.
+
 > **Status: prototype, still under testing.** The last completed review baseline passed 60 Flutter tests and 12 Node tests, and CI built a release web preview and an Android debug Test Store APK. Mobile board and settings fixes are in review. Speech, storage and purchases on a physical Android phone are still unverified, and production signing and live billing are not done. The site may lag the review branch. See [Known limitations](#known-limitations).
 
 ## Ask your notes (voice Q&A)
@@ -134,7 +136,7 @@ More detail: [ARCHITECTURE.md](ARCHITECTURE.md).
 ## Known limitations
 
 - Not yet verified on a real phone: live speech, the Android build, and the board's touch interactions.
-- The Vercel deployment has not been run yet, and Whisper's first load needs the internet (transformers.js from jsDelivr, the model from Hugging Face).
+- Whisper's first load needs the internet (transformers.js from jsDelivr, the model from Hugging Face).
 - Whisper records in 5-second chunks, so a word can be clipped at a chunk boundary.
 - Local notes can miss points. They are extracts, not a summary, so check them against the transcript.
 - AI summaries can still be wrong. Review before relying on them.

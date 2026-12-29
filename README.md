@@ -4,7 +4,7 @@
 
 Built with Flutter for **Android** and the **web**. Local-first: notes work with no account, no server and no API key. AI summaries are optional.
 
-> **Status: prototype.** Latest completed review baseline passed 60 Flutter tests and 12 Node tests; CI built a release web preview and Android debug Test Store APK. New mobile board/settings fixes are under review tests. Physical Android speech, storage and purchase acceptance are still pending. Main/site may lag the review branch. Production signing and live billing are not complete. See [Known limitations](#known-limitations).
+> **Status: prototype, still under testing.** The last completed review baseline passed 60 Flutter tests and 12 Node tests, and CI built a release web preview and an Android debug Test Store APK. Mobile board and settings fixes are in review. Speech, storage and purchases on a physical Android phone are still unverified, and production signing and live billing are not done. The site may lag the review branch. See [Known limitations](#known-limitations).
 
 ## Ask your notes (voice Q&A)
 

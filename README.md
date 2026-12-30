@@ -116,10 +116,15 @@ lib/
   board_view.dart      Excalidraw-style canvas and toolbar
   rough.dart           hand-drawn stroke helpers
   live_transcript.dart live transcript panel while listening
+  device_speech.dart   native recognizer setup, locales and listening-language choice
+  ask_notes.dart       "Ask your notes" voice Q&A through Vaani
+  pro_access.dart      Pro entitlement and the RevenueCat offers
   settings.dart        keys and consent flags (secure storage)
   whisper_web.dart     web-only bridge to web/whisper.js (whisper_stub.dart elsewhere)
 web/whisper.js         in-browser Whisper via transformers.js
 api/summarize.js       Vercel function (logic in api/_lib/core.js)
+api/transcribe.js      Vercel function for web transcription (logic in api/_lib/asr.js)
+api/vaani-dispatch.js  Vercel function that starts a Vaani voice session (logic in api/_lib/vaani.js)
 test/  tests/          Flutter tests and Node tests
 ```
 

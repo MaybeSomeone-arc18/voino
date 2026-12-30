@@ -458,6 +458,9 @@ class _HomeState extends State<Home> with WidgetsBindingObserver {
 
   Future<void> toggleWhisper() async {
     WhisperEngine.useCloud(engine == 'gemini');
+    // On-device: the listening-language setting decides English, Hindi, or
+    // "let the engine pick from the first seconds of speech".
+    WhisperEngine.setLanguage(settings.speechLang);
     if (listening) {
       setState(() => micNote = 'Finishing transcription...');
       await WhisperEngine.stop();
@@ -501,6 +504,9 @@ class _HomeState extends State<Home> with WidgetsBindingObserver {
             );
         },
         onError: (m) => _msg(m),
+        onStatus: (s) {
+          if (mounted && listening) setState(() => micNote = s);
+        },
         onPartial: (t) {
           if (mounted) setState(() => whisperPartial = t);
         },
@@ -878,7 +884,7 @@ class _HomeState extends State<Home> with WidgetsBindingObserver {
               const ButtonSegment(value: 'gemini', label: Text('Gemini')),
               const ButtonSegment(
                 value: 'whisper',
-                label: Text('Whisper (local)'),
+                label: Text('On-device'),
               ),
               ButtonSegment(
                 value: 'device',
@@ -1512,7 +1518,8 @@ class _HomeState extends State<Home> with WidgetsBindingObserver {
                 const SizedBox(height: 4),
                 Text(
                   kIsWeb
-                      ? 'Used by the browser\'s speech recognizer in Cloud mode. If your choice is not offered, the closest language or the browser default is used.'
+                      ? 'Cloud mode uses this for the browser\'s speech recognizer (closest offered language if it is missing). '
+                          'On-device uses it for English or Hindi; Browser default lets the on-device engine pick from your first words.'
                       : 'Used by your phone\'s speech recognizer. If your choice is not offered, the closest language or the phone default is used.',
                   style: const TextStyle(fontSize: 12),
                 ),

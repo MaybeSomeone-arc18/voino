@@ -1,6 +1,11 @@
-/// Non-web platforms: Whisper is not available (Android uses the device recognizer).
+/// Non-web platforms: the browser engines are not available (Android uses the
+/// device recognizer).
 class WhisperEngine {
   static bool get supported => false;
+
+  static bool get tinyAsr => false;
+
+  static void setLanguage(String choice) {}
 
   static Future<void> start({
     required void Function(String text) onText,
@@ -8,8 +13,9 @@ class WhisperEngine {
     required void Function(String message) onError,
     void Function(String partial)? onPartial,
     void Function(String surgeriesJson)? onRecover,
+    void Function(String status)? onStatus,
   }) async =>
-      throw UnsupportedError('Whisper is only available on web.');
+      throw UnsupportedError('The browser speech engines are only available on web.');
 
   static void useCloud(bool on) {}
 
